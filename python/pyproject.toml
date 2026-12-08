@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dy-security"
+version = "1.0.0"
+description = "Utilidades centralizadas de seguridad para backends Python (Entra ID JWKS, secretos obligatorios, API keys, anti-SSRF y path traversal)."
+readme = "../README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "cryptography>=41.0.0"
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["dy_security*"]

@@ -1,0 +1,42 @@
+{
+  "name": "@don-yeyo/security-kit",
+  "version": "1.0.0",
+  "description": "Módulo centralizado de seguridad corporativa para aplicaciones Don Yeyo (Entra ID JWKS, RBAC, CORS estricto, TLS, sesiones HS256, sanitización y utilidades Python).",
+  "license": "MIT",
+  "main": "./src/index.cjs",
+  "module": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./src/index.mjs",
+      "require": "./src/index.cjs",
+      "types": "./src/index.d.ts"
+    },
+    "./client": {
+      "import": "./src/client/msalAxios.mjs",
+      "types": "./src/client/msalAxios.d.ts"
+    }
+  },
+  "files": [
+    "src/",
+    "python/",
+    "README.md",
+    ".env.template"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs test/*.test.cjs",
+    "test:python": "python -m unittest discover -s python/tests -v"
+  },
+  "keywords": [
+    "security",
+    "azure-ad",
+    "entra-id",
+    "jwks",
+    "rbac",
+    "cors",
+    "express"
+  ]
+}
