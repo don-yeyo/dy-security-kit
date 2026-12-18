@@ -1,6 +1,6 @@
 {
   "name": "@don-yeyo/security-kit",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Módulo centralizado de seguridad corporativa para aplicaciones Don Yeyo (Entra ID JWKS, RBAC, CORS estricto, TLS, sesiones HS256, sanitización y utilidades Python).",
   "license": "MIT",
   "main": "./src/index.cjs",
@@ -15,6 +15,19 @@
     "./client": {
       "import": "./src/client/msalAxios.mjs",
       "types": "./src/client/msalAxios.d.ts"
+    },
+    "./login": {
+      "import": "./src/client/LoginScreen.mjs",
+      "types": "./src/client/LoginScreen.d.ts"
+    },
+    "./login.css": "./src/client/login.css"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
     }
   },
   "files": [

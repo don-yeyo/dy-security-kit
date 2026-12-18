@@ -12,13 +12,13 @@ Módulo centralizado de seguridad corporativa para las aplicaciones **Node.js (C
 ### Backend Node.js (`server/package.json`)
 Fijando el tag de release (recomendado):
 ```bash
-npm install github:don-yeyo/dy-security-kit#v1.0.0
+npm install github:don-yeyo/dy-security-kit#v1.1.0
 ```
 O manualmente en `server/package.json`:
 ```json
 {
   "dependencies": {
-    "@don-yeyo/security-kit": "github:don-yeyo/dy-security-kit#v1.0.0"
+    "@don-yeyo/security-kit": "github:don-yeyo/dy-security-kit#v1.1.0"
   }
 }
 ```
@@ -26,11 +26,13 @@ O manualmente en `server/package.json`:
 ### Frontend React + MSAL (`client/package.json`)
 ```js
 import { createMsalTokenGetter, attachBearerInterceptor } from '@don-yeyo/security-kit/client';
+import { LoginScreen } from '@don-yeyo/security-kit/login';
+import '@don-yeyo/security-kit/login.css';
 ```
 
 ### Backend Python (`server/requirements.txt`)
 ```txt
-dy-security @ git+https://github.com/don-yeyo/dy-security-kit.git@v1.0.0#subdirectory=python
+dy-security @ git+https://github.com/don-yeyo/dy-security-kit.git@v1.1.0#subdirectory=python
 ```
 
 ---
@@ -85,6 +87,36 @@ const tokenGetter = createMsalTokenGetter({
   allowDevBypass: import.meta.env.DEV && import.meta.env.VITE_MOCK_AUTH === 'true'
 });
 const detach = attachBearerInterceptor(api, tokenGetter);
+```
+
+### 2.1. Pantalla de Login Corporativa (`LoginScreen` + `login.css`)
+Estándar visual Don Yeyo (idéntico a `dy_control_ingresos_egresos`) con modo claro/oscuro, logo corporativo, botón de Microsoft Entra ID y soporte opcional para Google OAuth:
+```jsx
+import { LoginScreen } from '@don-yeyo/security-kit/login';
+import '@don-yeyo/security-kit/login.css';
+
+export function ProtectedRoute({ children }) {
+  const { isAuthenticated, loginMicrosoft, loginGoogle, loading, error } = useAuth();
+  const { theme, toggleTheme } = useTheme();
+
+  if (!isAuthenticated) {
+    return (
+      <LoginScreen
+        title={import.meta.env.VITE_APP_TITLE || 'Don Yeyo S.A.'}
+        logoSrc="/logo.png"
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        onMicrosoftLogin={loginMicrosoft}
+        onGoogleLogin={import.meta.env.VITE_ENABLE_GOOGLE_LOGIN === 'true' ? handleGoogleLogin : undefined}
+        loading={loading}
+        error={error}
+        version={__APP_VERSION__}
+      />
+    );
+  }
+
+  return children;
+}
 ```
 
 ### 3. Secretos obligatorios, TLS SMTP y sesiones HS256
